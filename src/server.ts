@@ -3,9 +3,7 @@ import express from 'express'
 const app = express()
 
 app.get('/health', (req, res) => {
-  res.status(200).json({
-    message: 'hello',
-  })
+  res.send('<button>Click</button>')
 })
 
 export { app }
