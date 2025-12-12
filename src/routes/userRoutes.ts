@@ -17,3 +17,5 @@ router.put('/:id', (req, res) => {
 router.delete('/:id', (req, res) => {
   res.json({ message: 'user deleted' })
 })
+
+export default router
