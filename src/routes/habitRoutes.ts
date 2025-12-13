@@ -1,6 +1,12 @@
 import { Router } from 'express'
+import { validateBody } from '../middleware/validation.ts'
+import { z } from 'zod'
 
 const router = Router()
+
+const createHabitSchema = z.object({
+  name: z.string(),
+})
 
 router.get('/', (req, res) => {
   res.json({ message: 'habits' })
@@ -10,7 +16,7 @@ router.post('/:id', (req, res) => {
   res.json({ message: 'god one habbit' })
 })
 
-router.post('/', (req, res) => {
+router.post('/', validateBody(createHabitSchema), (req, res) => {
   res.status(201).json({ message: 'create habit' })
 })
 
