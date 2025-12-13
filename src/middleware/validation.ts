@@ -18,3 +18,37 @@ export function validateBody(schema: ZodType) {
     }
   }
 }
+
+export function validateParams(schema: ZodType) {
+  return (req: Request, res: Response, next: NextFunction) => {
+    try {
+      schema.parse(req.params)
+      next()
+    } catch (e) {
+      if (e instanceof ZodError) {
+        return res.status(400).json({
+          error: 'Invalid params',
+          details: e,
+        })
+      }
+      next(e)
+    }
+  }
+}
+
+export function validateQuery(schema: ZodType) {
+  return (req: Request, res: Response, next: NextFunction) => {
+    try {
+      schema.parse(req.query)
+      next()
+    } catch (e) {
+      if (e instanceof ZodError) {
+        return res.status(400).json({
+          error: 'Invalid query',
+          details: e,
+        })
+      }
+      next(e)
+    }
+  }
+}
