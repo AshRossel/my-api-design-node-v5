@@ -54,3 +54,39 @@ export const habitTags = pgTable('habit_tags', {
     tagId: uuid('tag_id').references(() => tags.id, { onDelete: 'cascade' }).notNull(),
     createdAt: timestamp('created_at').defaultNow().notNull(),
 })
+
+export const userRelations = relations(users, ({ many }) => ({
+    habits: many(habits)
+}))
+
+export const habitRelations = relations(habits, ({ one, many }) => ({
+    user: one(users, {
+        fields: [habits.userId],
+        references: [users.id],
+    }),
+    entries: many(entries),
+    habitTags: many(habitTags),
+}))
+
+
+export const entriesRelations = relations(entries, ({ one }) => ({
+    habit: one(habits, {
+        fields: [entries.habitId],
+        references: [habits.id],
+    })
+}))
+
+export const tagsRelations = relations(tags, ({ many }) => ({
+    habitTags: many(habitTags),
+}))
+
+export const habitTagsRelations = relations(habitTags, ({ one }) => ({
+    habit: one(habits, {
+        fields: [habitTags.habitId],
+        references: [habits.id],
+    }),
+    tag: one(tags, {
+        fields: [habitTags.tagId],
+        references: [tags.id],
+    })
+}))
