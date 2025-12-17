@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { validateBody, validateParams } from '../middleware/validation.ts'
 import { z } from 'zod'
+import { authenticateToken } from '../middleware/auth.ts'
 
 const router = Router()
 
@@ -11,6 +12,8 @@ const createHabitSchema = z.object({
 const completeParamsSchema = z.object({
   id: z.string().max(3),
 })
+
+router.use(authenticateToken);
 
 router.get('/', (req, res) => {
   res.json({ message: 'habits' })
@@ -32,7 +35,7 @@ router.post(
   '/:id/complete',
   validateParams(completeParamsSchema),
   validateBody(createHabitSchema),
-  (req, res) => {}
+  (req, res) => { }
 )
 
 export default router
