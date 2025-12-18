@@ -38,3 +38,35 @@ export const createHabit = async (req: AuthenticatedRequest, res: Response) => {
         res.status(500).json({ error: 'Failed to create habit' })
     }
 }
+
+export const getUserHabits = async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const userHabitsWithTags = await db.query.habits.findMany({
+            with: {
+                habitTags: {
+                    with: {
+                        tag: true
+                    }
+                }
+            },
+            where: eq(habits.userId, req.user.id),
+            orderBy: [desc(habits.createdAt)],
+        })
+
+        const habitsWithTags = userHabitsWithTags.map((habit) => ({
+            ...habit,
+            tags: habit.habitTags.map((habitTag) => habitTag.tag),
+            habitTags: undefined,
+        }))
+
+        res.json({
+            message: 'Habits retrieved successfully',
+            habits: habitsWithTags
+        })
+
+
+    } catch (error) {
+        console.error('Get habits failed', error)
+        res.status(500).json({ error: 'Failed to get habits' })
+    }
+}
