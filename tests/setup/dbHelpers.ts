@@ -1,5 +1,5 @@
 import {db} from '../../src/db/connection.ts'
-import {users, habits, entries, tags, type NewUser, type NewHabit} from '../../src/db/schema.ts'
+import {users, habits, entries, tags, habitTags, type NewUser, type NewHabit} from '../../src/db/schema.ts'
 import { hashPassword } from '../../src/utils/passwords.ts'
 import { generateToken } from '../../src/utils/jwt.ts'
 
@@ -47,4 +47,5 @@ export const cleanupDatabase = async () => {
     await db.delete(users)
     await db.delete(entries)
     await db.delete(tags)
+    await db.delete(habitTags)
 }

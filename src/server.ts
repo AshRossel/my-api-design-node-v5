@@ -30,4 +30,4 @@ app.use('/api/habits', habitRoutes)
 app.use(errorHandler)
 
 export { app }
-export default { app }
+export default app
