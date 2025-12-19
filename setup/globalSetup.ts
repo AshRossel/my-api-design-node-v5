@@ -1,0 +1,44 @@
+import {db} from "../src/db/connection.ts"
+import {users, habits, entries, tags, habitTags} from "../src/db/schema.ts"
+import {sql} from "drizzle-orm"
+import {execSync} from "child_process"
+
+
+export default async function setup() {
+    console.log('Setting up the test database')
+
+    try {
+        await db.execute(sql`DROP TABLE IF EXISTS ${users} CASCADE`)
+        await db.execute(sql`DROP TABLE IF EXISTS ${habits} CASCADE`)
+        await db.execute(sql`DROP TABLE IF EXISTS ${entries} CASCADE`)
+        await db.execute(sql`DROP TABLE IF EXISTS ${tags} CASCADE`)
+        await db.execute(sql`DROP TABLE IF EXISTS ${habitTags} CASCADE`)
+
+        console.log('Pushing schema using drizzle-kit')
+        execSync(`npx drizzle-kit push --url="${process.env.DATABASE_URL}" --schema="./src/db/schema.ts" --dialect="postgres"`,
+            {
+                stdio: 'inherit',
+                cwd: process.cwd()
+            }
+        )
+        console.log('Test database setup complete')
+    
+    } catch (error) {
+        console.error('Failed to setup test database', error)
+        throw error
+    }
+
+    return async () => {
+        try {
+            await db.execute(sql`DROP TABLE IF EXISTS ${users} CASCADE`)
+            await db.execute(sql`DROP TABLE IF EXISTS ${habits} CASCADE`)
+            await db.execute(sql`DROP TABLE IF EXISTS ${entries} CASCADE`)
+            await db.execute(sql`DROP TABLE IF EXISTS ${tags} CASCADE`)
+            await db.execute(sql`DROP TABLE IF EXISTS ${habitTags} CASCADE`)
+            process.exit(0)
+        } catch (error) {
+            console.error('Failed to clean up test database', error)
+            throw error
+        }
+    }
+}
