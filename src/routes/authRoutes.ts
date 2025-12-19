@@ -5,7 +5,7 @@ import { insertUserSchema } from '../db/schema.ts'
 import { z } from 'zod'
 
 const loginSchema = z.object({
-  email: z.email('Invalid email'),
+  email: z.email(),
   password: z.string().min(6, 'Password must be at least 6 characters long'),
 })
 
