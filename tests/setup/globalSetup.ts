@@ -1,8 +1,7 @@
-import {db} from "../src/db/connection.ts"
-import {users, habits, entries, tags, habitTags} from "../src/db/schema.ts"
+import {db} from "../../src/db/connection.ts"
+import {users, habits, entries, tags, habitTags} from "../../src/db/schema.ts"
 import {sql} from "drizzle-orm"
 import {execSync} from "child_process"
-
 
 export default async function setup() {
     console.log('Setting up the test database')
